@@ -1,4 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+/*
+  The fonts are served by Fodr itself, not Google Fonts, so a page never sends the visitor's IP address to Google (#201).
+  Fraunces' opsz file has both its weight and its optical size axes, which the headings use; Inter's default file has
+  its weight axis.
+*/
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/inter';
 
 /*
   Fodr: Notions lugna, vita arbetsyta möter Wildlife Societys naturkänsla.
@@ -37,10 +43,10 @@
   --okand: #5c5a54;
   --okand-bg: #efede8;
   --radie: 10px;
-  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   color-scheme: light;
   font-family:
-    'Inter',
+    'Inter Variable',
     system-ui,
     -apple-system,
     'Segoe UI',
