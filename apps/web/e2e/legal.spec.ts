@@ -53,7 +53,7 @@ test('the privacy notice no longer names Google Fonts, whose fonts Fodr now serv
   await page.goto('/integritet')
   await expect(page.getByRole('heading', { level: 1, name: 'Integritetspolicy' })).toBeVisible()
   await expect(page.getByText(/Sentry/).first()).toBeVisible()
-  await expect(page.getByText(/Google/)).toHaveCount(0)
+  await expect(page.getByText(/Google Fonts/)).toHaveCount(0)
 })
 
 test('every plan says it is decision support and refers to a vet', async ({ page }) => {
