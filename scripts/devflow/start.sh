@@ -40,6 +40,11 @@ npm run products:import
 npm run seed
 
 node --import tsx apps/api/test/devflow-server.ts &
-(cd apps/web && API_PORT=3000 exec npm run dev -- --port 5173 --strictPort) &
+# The API's first request signs in as the demo account, which takes a while, and every page renders nothing until the
+# session read (/api/v1/me) answers (routes/Root.tsx). The web starts only once the API has signed in and answered, so
+# the worker, which waits for the web, never takes a picture against a cold API.
+devflow_wait_for api curl -sf --max-time 10 http://127.0.0.1:3000/api/v1/me
+# The web's config holds each page's load event until the page has drawn, so a screenshot is never of an empty page.
+(cd apps/web && API_PORT=3000 exec npm run dev -- --config ../../scripts/devflow/vite.config.mjs --port 5173 --strictPort) &
 # Either ending ends the start, and the trap stops the rest.
 wait -n
