@@ -49,6 +49,13 @@ test('the terms and the privacy notice can be read from the start page', async (
   await expect(page.getByText(/Anthropic/).first()).toBeVisible()
 })
 
+test('the privacy notice no longer names Google Fonts, whose fonts Fodr now serves itself (#201)', async ({ page }) => {
+  await page.goto('/integritet')
+  await expect(page.getByRole('heading', { level: 1, name: 'Integritetspolicy' })).toBeVisible()
+  await expect(page.getByText(/Sentry/).first()).toBeVisible()
+  await expect(page.getByText(/Google/)).toHaveCount(0)
+})
+
 test('every plan says it is decision support and refers to a vet', async ({ page }) => {
   await createAccountWithHorses(page)
   await showExamplePlan(page)
