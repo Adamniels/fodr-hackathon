@@ -634,6 +634,8 @@
       "roughageBelowMinimum": "Grovfodergivan ({{kgDm}} kg ts) är under SLU:s minimum på {{minimumKgDm}} kg ts per dag.",
       "metabolicVet": "Hästen har haft fång, har EMS eller PPID. Stäm av foderstaten med veterinär.",
       "sugarMissing": "Analysen saknar socker. När hästen behöver lite socker och stärkelse (fång, EMS, PPID eller korsförlamning) bör sockerhalten i grovfodret vara känd.",
+      "proteinMissing": "Analysen saknar grovfodrets protein, så planen kan inte bedöma om proteinet räcker. Fyll i smältbart råprotein från analysen, eller låt analysera grovfodret.",
+      "energyMissing": "Analysen saknar grovfodrets energi, så planen kan inte bedöma om energin räcker eller om grovfodergivan behöver ändras. Fyll i energin från analysen, eller låt analysera grovfodret.",
       "sugarHigh": "Grovfodret har {{sugarG}} g socker per kg ts, över ungefär {{limitG}} g som brukar rekommenderas för hästar som behöver lite socker. Blötläggning sänker sockerhalten.",
       "ulcerPssmVet": "Magsår och korsförlamning kräver veterinärens bedömning. Planen anpassar fodret men ersätter inte behandling."
     },

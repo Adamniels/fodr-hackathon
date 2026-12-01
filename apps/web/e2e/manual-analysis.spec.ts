@@ -193,3 +193,26 @@ test('a horse gone when its values are saved is said, rather than asking to try 
   await form(page).getByRole('button', { name: 'Spara och fyll i värden' }).click()
   await expect(form(page).getByRole('alert')).toHaveText('Hästen finns inte längre, så analysen kunde inte sparas.')
 })
+
+test('a plan from only a type and dry matter says protein and energy cannot be judged, and acts on neither (#202)', async ({
+  page,
+}) => {
+  await createAccountWithHorses(page)
+  await goToStep(page, 'Analysen')
+  await enterByHand(page, { typ: 'Hö', ts: '85' })
+  await expect(page.getByLabel('Torrsubstans')).toHaveValue('85')
+
+  await goToStep(page, 'Foderplan')
+  await expect(page.getByRole('heading', { name: 'Inköpslista' })).toBeVisible()
+  await expect(
+    page.getByText(
+      'Analysen saknar grovfodrets protein, så planen kan inte bedöma om proteinet räcker. Fyll i smältbart råprotein från analysen, eller låt analysera grovfodret.',
+    ),
+  ).toBeVisible()
+  await expect(
+    page.getByText(
+      'Analysen saknar grovfodrets energi, så planen kan inte bedöma om energin räcker eller om grovfodergivan behöver ändras. Fyll i energin från analysen, eller låt analysera grovfodret.',
+    ),
+  ).toBeVisible()
+  await expect(page.getByText('Proteinet räcker inte.', { exact: false })).toHaveCount(0)
+})
