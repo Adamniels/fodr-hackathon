@@ -121,6 +121,14 @@ const FALL: [DomainMessage, string][] = [
     'Analysen saknar socker. När hästen behöver lite socker och stärkelse (fång, EMS, PPID eller korsförlamning) bör sockerhalten i grovfodret vara känd.',
   ],
   [
+    { code: 'warning.proteinMissing', params: {} },
+    'Analysen saknar grovfodrets protein, så planen kan inte bedöma om proteinet räcker. Fyll i smältbart råprotein från analysen, eller låt analysera grovfodret.',
+  ],
+  [
+    { code: 'warning.energyMissing', params: {} },
+    'Analysen saknar grovfodrets energi, så planen kan inte bedöma om energin räcker eller om grovfodergivan behöver ändras. Fyll i energin från analysen, eller låt analysera grovfodret.',
+  ],
+  [
     { code: 'warning.sugarHigh', params: { sugarG: 122.25, limitG: 100 } },
     'Grovfodret har 122,3 g socker per kg ts, över ungefär 100 g som brukar rekommenderas för hästar som behöver lite socker. Blötläggning sänker sockerhalten.',
   ],

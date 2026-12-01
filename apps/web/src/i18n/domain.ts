@@ -69,6 +69,8 @@ const FORMAT: { [C in Code]: Formatter<C> } = {
   }),
   'warning.metabolicVet': noParams,
   'warning.sugarMissing': noParams,
+  'warning.proteinMissing': noParams,
+  'warning.energyMissing': noParams,
   'warning.sugarHigh': (p) => ({ sugarG: formatNumber(p.sugarG, 1), limitG: formatNumber(p.limitG, 0) }),
   'warning.ulcerPssmVet': noParams,
   'note.incompleteDeclaration': (p) => ({ product: p.product }),

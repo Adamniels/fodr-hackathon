@@ -44,6 +44,8 @@ export type Varning =
   | Message<'warning.roughageBelowMinimum', { kgDm: number; minimumKgDm: number }>
   | Message<'warning.metabolicVet'>
   | Message<'warning.sugarMissing'>
+  | Message<'warning.proteinMissing'>
+  | Message<'warning.energyMissing'>
   | Message<'warning.sugarHigh', { sugarG: number; limitG: number }>
   | Message<'warning.ulcerPssmVet'>
 

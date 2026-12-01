@@ -380,3 +380,49 @@ describe('doser jämförs som de visas: hela gram (#103)', () => {
     ])
   })
 })
+
+describe('grovfodrets okända protein och energi ger ingen åtgärd, utan en varning (#202)', () => {
+  const handskriven = { typ: 'ho' as const, tsProcent: 85, perKgTs: {} }
+  const koder = (p: ReturnType<typeof planFor>) => [...p.atgarder, ...p.varningar].map((m) => m.code)
+  const grovfoderAtgarder = ['action.reduceRoughage', 'action.increaseRoughage', 'action.roughageLacksEnergy']
+
+  it('okänt protein: ingen proteinåtgärd, varning för saknat protein', () => {
+    const plan = planFor(ponny, { ...handskriven, perKgTs: { energi: 9 } }, produkter)
+    expect(koder(plan)).not.toContain('action.proteinShort')
+    expect(plan.varningar).toContainEqual({ code: 'warning.proteinMissing', params: {} })
+    expect(koder(plan)).not.toContain('warning.energyMissing')
+  })
+
+  it('ett proteinfoder gör inte grovfodrets protein känt', () => {
+    const protein = produkter.find((p) => p.id === 'gg-1236168')!
+    const hast = { ...ponny, nuvarandeFoder: [{ produktId: protein.id, namn: protein.namn, gramPerDag: 200 }] }
+    const plan = planFor(hast, { ...handskriven, perKgTs: { energi: 9 } }, produkter)
+    expect(koder(plan)).not.toContain('action.proteinShort')
+    expect(koder(plan)).toContain('warning.proteinMissing')
+  })
+
+  it('okänd energi: ingen grovfoderåtgärd, varning för saknad energi', () => {
+    // Pysen is fed far less roughage than her requirement, so a known energy would increase it.
+    const hast = { ...ponny, grovfoder: { typ: 'ho' as const, kgPerDag: 2 } }
+    expect(koder(planFor(hast, { ...handskriven, perKgTs: { energi: 9, smbRp: 70 } }, produkter))).toContain(
+      'action.increaseRoughage',
+    )
+    const plan = planFor(hast, { ...handskriven, perKgTs: { smbRp: 70 } }, produkter)
+    expect(plan.varningar).toContainEqual({ code: 'warning.energyMissing', params: {} })
+    for (const kod of grovfoderAtgarder) expect(koder(plan)).not.toContain(kod)
+    expect(koder(plan)).not.toContain('warning.proteinMissing')
+  })
+
+  it('båda okända: båda varningarna, ingen proteinåtgärd', () => {
+    const plan = planFor(ponny, handskriven, produkter)
+    expect(koder(plan)).toEqual(expect.arrayContaining(['warning.proteinMissing', 'warning.energyMissing']))
+    expect(koder(plan)).not.toContain('action.proteinShort')
+  })
+
+  it('känt protein under behovet: proteinåtgärden finns kvar, utan varning', () => {
+    const plan = planFor(ponny, { ...handskriven, perKgTs: { energi: 9, smbRp: 20 } }, produkter)
+    expect(koder(plan)).toContain('action.proteinShort')
+    expect(koder(plan)).not.toContain('warning.proteinMissing')
+    expect(koder(plan)).not.toContain('warning.energyMissing')
+  })
+})

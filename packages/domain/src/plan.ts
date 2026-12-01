@@ -253,9 +253,18 @@ function byggPlan(profil: Hastprofil, analys: Grovfoderanalys, produkter: Produk
     })
   }
 
-  const bas = laggTill(grovfoderIntag(analys, grovKg), behallna)
-  if (bas.smbRp.varde < behov.smbRp.min) {
+  // The roughage's own value decides whether protein and energy can be judged: a kept feed's protein or energy does
+  // not make an unknown roughage value known, and an unknown value is never compared as 0 (#202).
+  const grovfoder = grovfoderIntag(analys, grovKg)
+  const bas = laggTill(grovfoder, behallna)
+  if (grovfoder.smbRp.kalla === 'okand') {
+    varningar.push({ code: 'warning.proteinMissing', params: {} })
+  } else if (bas.smbRp.varde < behov.smbRp.min) {
     atgarder.push({ typ: 'protein', code: 'action.proteinShort', params: {} })
+  }
+  // The roughage ration is only changed when its energy is known (above); the owner is told why it is not.
+  if (grovfoder.energi.kalla === 'okand') {
+    varningar.push({ code: 'warning.energyMissing', params: {} })
   }
 
   const h = profil.halsa
